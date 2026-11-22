@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ivory: #F4F0E8;
+  --espresso: #211C18;
+  --champagne: #D8C7A3;
+  --stone: #B8B0A3;
+  --forest: #354638;
+  --gold: #A88B57;
+  --taupe: #8B7D6D;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--ivory);
+  color: var(--espresso);
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Hide default cursor on desktop to allow the custom luxury cursor follower */
+@media (pointer: fine) {
+  a, button, [role="button"], input, select, textarea, .cursor-pointer {
+    cursor: pointer;
+  }
+}
+
+/* Typography */
+.font-cormorant { font-family: 'Cormorant Garamond', serif; }
+.font-playfair  { font-family: 'Playfair Display', serif; }
+.font-inter     { font-family: 'Inter', sans-serif; }
+.font-dmsans    { font-family: 'DM Sans', sans-serif; }
+
+/* Glassmorphism */
+.glass {
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(216, 199, 163, 0.2);
+}
+
+.glass-dark {
+  background: rgba(33, 28, 24, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(216, 199, 163, 0.18);
+}
+
+.glass-ivory {
+  background: rgba(244, 240, 232, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(216, 199, 163, 0.35);
+}
+
+/* Luxury divider */
+.divider-gold {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* Section label style */
+.section-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+}
+
+/* Custom Luxury Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--espresso); }
+::-webkit-scrollbar-thumb { background: rgba(168, 139, 87, 0.4); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+/* Image overlay */
+.img-overlay {
+  background: linear-gradient(to bottom, transparent 35%, rgba(33, 28, 24, 0.88) 100%);
+}
+
+/* Gold text gradient */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #C5A874, #F2E4C9, #A88B57);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Focus styles */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Selection */
+::selection {
+  background: rgba(168, 139, 87, 0.35);
+  color: var(--espresso);
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}

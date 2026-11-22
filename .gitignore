@@ -1,10 +1,30 @@
-__pycache__/
-*.py[cod]
-.venv/
-venv/
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# environment
 .env
-.env.bak
-*.log
-data/uploads/
-.DS_Store
+.env*.local
+
+# vercel
 .vercel
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# os
+.DS_Store
+Thumbs.db

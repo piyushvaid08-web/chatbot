@@ -2,7 +2,7 @@
 
 import { useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
-import { CheckCircle, AlertCircle, Calendar, Clock, Users, MapPin, Sparkles } from 'lucide-react'
+import { CheckCircle, Calendar, Clock, Users, MapPin, Sparkles } from 'lucide-react'
 
 type SeatingArea = 'Main Dining Salon' | 'The Bamboo Courtyard' | "The Chef's Counter" | 'Sovereign Private Room'
 

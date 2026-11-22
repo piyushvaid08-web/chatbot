@@ -3,7 +3,7 @@
 import { useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
 import Image from 'next/image'
-import { Sparkles, MapPin } from 'lucide-react'
+import { MapPin } from 'lucide-react'
 
 const allEightStates = [
   {

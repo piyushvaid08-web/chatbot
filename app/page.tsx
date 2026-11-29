@@ -6,8 +6,8 @@ import HeroSection from '@/components/HeroSection'
 import PhilosophySection from '@/components/PhilosophySection'
 import CulinarySection from '@/components/CulinarySection'
 import SignatureFoodSection from '@/components/SignatureFoodSection'
-import BeverageSection from '@/components/BeverageSection'
 import MenuSection from '@/components/MenuSection'
+import BeverageSection from '@/components/BeverageSection'
 import SpaceSection from '@/components/SpaceSection'
 import ExperienceSection from '@/components/ExperienceSection'
 import WhySection from '@/components/WhySection'
@@ -28,8 +28,8 @@ export default function Home() {
         <PhilosophySection />
         <CulinarySection />
         <SignatureFoodSection />
-        <BeverageSection />
         <MenuSection />
+        <BeverageSection />
         <SpaceSection />
         <ExperienceSection />
         <WhySection />

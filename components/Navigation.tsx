@@ -7,8 +7,8 @@ import { Menu, X, Sparkles, Volume2, VolumeX } from 'lucide-react'
 const navLinks = [
   { label: 'Philosophy', href: '#philosophy' },
   { label: 'Culinary Roots', href: '#culinary' },
-  { label: 'Menu', href: '#menu' },
-  { label: 'Beverages', href: '#beverages' },
+  { label: 'Food Menu', href: '#food-menu' },
+  { label: 'Beverages & Bar', href: '#beverages' },
   { label: 'The Space', href: '#space' },
   { label: 'Experiences', href: '#experiences' },
   { label: 'Gallery', href: '#gallery' },

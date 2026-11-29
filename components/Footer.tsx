@@ -3,8 +3,23 @@
 import { motion } from 'framer-motion'
 import { Instagram } from 'lucide-react'
 
-const quickLinks = ['Philosophy', 'Menu', 'Beverages', 'The Space', 'Gallery', 'Reservations']
-const menuCats = ['Starters', 'NE Specialities', 'Main Course', 'Desserts', 'Coffee & Tea', 'Mocktails']
+const quickLinks = [
+  { name: 'Philosophy', id: 'philosophy' },
+  { name: 'Culinary Roots', id: 'culinary' },
+  { name: 'Food Menu', id: 'food-menu' },
+  { name: 'Beverages & Bar', id: 'beverages' },
+  { name: 'The Space', id: 'space' },
+  { name: 'Reservations', id: 'reservations' },
+]
+
+const menuCats = [
+  { name: 'Starters & Dumplings', id: 'food-menu' },
+  { name: 'Northeastern Specialities', id: 'food-menu' },
+  { name: 'Main Courses', id: 'food-menu' },
+  { name: 'Highland Teas & Brews', id: 'beverages' },
+  { name: 'Botanical Elixirs', id: 'beverages' },
+  { name: 'The Cellar & Cocktails (25+)', id: 'beverages' },
+]
 
 export default function Footer() {
   const year = new Date().getFullYear()
@@ -24,7 +39,7 @@ export default function Footer() {
           </div>
           <div className="divider-gold w-16" />
           <p className="font-inter text-stone/60 text-xs leading-relaxed">
-            A contemporary luxury dining destination celebrating the culinary heritage of Northeast India.
+            A contemporary luxury dining destination celebrating the culinary heritage and artisanal beverages of Northeast India.
           </p>
           <a href="#" className="inline-flex items-center gap-2 text-stone/60 hover:text-gold transition-colors">
             <Instagram size={16} />
@@ -37,29 +52,29 @@ export default function Footer() {
           <h4 className="font-dmsans text-xs tracking-[0.25em] uppercase text-champagne/60">Navigate</h4>
           <ul className="space-y-3">
             {quickLinks.map((link) => (
-              <li key={link}>
+              <li key={link.name}>
                 <button
-                  onClick={() => scrollTo(link.toLowerCase().replace(' ', '-'))}
+                  onClick={() => scrollTo(link.id)}
                   className="font-inter text-stone/70 text-sm hover:text-champagne transition-colors"
                 >
-                  {link}
+                  {link.name}
                 </button>
               </li>
             ))}
           </ul>
         </div>
 
-        {/* Menu Categories */}
+        {/* Menu & Beverage Categories */}
         <div className="space-y-5">
-          <h4 className="font-dmsans text-xs tracking-[0.25em] uppercase text-champagne/60">Menu</h4>
+          <h4 className="font-dmsans text-xs tracking-[0.25em] uppercase text-champagne/60">Offerings</h4>
           <ul className="space-y-3">
             {menuCats.map((cat) => (
-              <li key={cat}>
+              <li key={cat.name}>
                 <button
-                  onClick={() => scrollTo('menu')}
+                  onClick={() => scrollTo(cat.id)}
                   className="font-inter text-stone/70 text-sm hover:text-champagne transition-colors"
                 >
-                  {cat}
+                  {cat.name}
                 </button>
               </li>
             ))}
@@ -68,10 +83,10 @@ export default function Footer() {
 
         {/* Contact */}
         <div className="space-y-5">
-          <h4 className="font-dmsans text-xs tracking-[0.25em] uppercase text-champagne/60">Contact</h4>
+          <h4 className="font-dmsans text-xs tracking-[0.25em] uppercase text-champagne/60">Concierge</h4>
           <div className="space-y-3 font-inter text-stone/70 text-sm">
             <p>[Restaurant Address]</p>
-            <p>[+91 XXXXX XXXXX]</p>
+            <p>[+91 98765 43210]</p>
             <p>[hello@ikiandgai.com]</p>
           </div>
           <button

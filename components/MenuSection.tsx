@@ -2,35 +2,32 @@
 
 import { useRef, useState, useMemo } from 'react'
 import { motion, useInView, AnimatePresence } from 'framer-motion'
-import { Leaf, Sparkles, Search, SlidersHorizontal, Eye } from 'lucide-react'
+import { Leaf, Sparkles, Search, SlidersHorizontal, Eye, Utensils } from 'lucide-react'
 import DishModal, { MenuItemData } from './DishModal'
 
 const categories = [
-  'All',
-  'Starters',
+  'All Food',
+  'Starters & Small Plates',
   'Northeastern Specialities',
-  'Main Course',
-  'Rice & Noodles',
+  'Main Courses',
+  'Rice, Grains & Noodles',
   'Vegetarian Selection',
-  'Desserts',
-  'Coffee & Tea',
-  'Signature Mocktails',
-  'Fresh Beverages',
+  'Handcrafted Desserts',
 ]
 
-const fullMenu: MenuItemData[] = [
-  // Starters
+const foodMenu: MenuItemData[] = [
+  // Starters & Small Plates
   {
     name: 'Slow-Smoked Pork Ribs',
     region: 'Nagaland',
     desc: 'Smoked over wild oak for 14 hours, glazed in organic mountain honey, served with pickled bamboo shoot puree.',
     price: '₹520',
     veg: false,
-    cat: 'Starters',
+    cat: 'Starters & Small Plates',
     tag: 'Signature',
     ingredients: ['Nagaland Farm Pork', 'Oak Smoke', 'Wild Honey', 'Bamboo Shoot Relish'],
     tastingNotes: ['Deep Smoke', 'Caramelized Sweetness', 'Piquant'],
-    pairing: 'Smoked Heritage Negroni or Cold Sparkling Oolong',
+    pairing: 'Highland Bamboo Cooler or Smoked Heritage Negroni',
     prepTime: '15 mins',
     heatLevel: 2,
     img: 'https://images.unsplash.com/photo-1544025162-d76694265947?w=700&q=80',
@@ -41,11 +38,11 @@ const fullMenu: MenuItemData[] = [
     desc: 'Handcrafted crystal dumplings filled with wild morel mushrooms, fresh chives, scented with white truffle oil.',
     price: '₹390',
     veg: true,
-    cat: 'Starters',
+    cat: 'Starters & Small Plates',
     tag: 'Delicacy',
     ingredients: ['Wild Morel Mushrooms', 'Black Truffle', 'Hand-rolled Skins', 'Roasted Tomato Dalle Chutney'],
     tastingNotes: ['Earthy', 'Velvety', 'Delicate Umami'],
-    pairing: 'First Flush Darjeeling White Tea',
+    pairing: 'First Flush Darjeeling White Peony Tea',
     prepTime: '12 mins',
     heatLevel: 1,
     img: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=700&q=80',
@@ -56,10 +53,10 @@ const fullMenu: MenuItemData[] = [
     desc: 'Thinly shaved Loktak lake lotus roots tossed in smoked mountain chilli glaze with scallions and sesame.',
     price: '₹340',
     veg: true,
-    cat: 'Starters',
+    cat: 'Starters & Small Plates',
     ingredients: ['Loktak Lotus Roots', 'Wild Mountain Pepper', 'Toasted Sesame', 'Rice Wine'],
     tastingNotes: ['Crunchy', 'Electric Citrus Zing', 'Aromatic'],
-    pairing: 'Lychee Lemongrass Spritz',
+    pairing: 'Cold-Pressed Sugarcane Cooler',
     prepTime: '10 mins',
     heatLevel: 1,
     img: 'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=700&q=80',
@@ -70,11 +67,11 @@ const fullMenu: MenuItemData[] = [
     desc: 'Tender chicken wings crisped and coated in a reduction of Naga King Chilli (Bhut Jolokia) and sour starfruit.',
     price: '₹420',
     veg: false,
-    cat: 'Starters',
+    cat: 'Starters & Small Plates',
     tag: 'High Heat',
     ingredients: ['Free-range Chicken', 'Bhut Jolokia', 'Wild Starfruit Reduction', 'Garlic Leaf'],
     tastingNotes: ['Explosive Heat', 'Fruity Undertones', 'Crisp'],
-    pairing: 'Bamboo Cooler with crushed ice',
+    pairing: 'Bamboo Mint Cooler with crushed ice',
     prepTime: '14 mins',
     heatLevel: 3,
     img: 'https://images.unsplash.com/photo-1567620832903-9fc6debc209f?w=700&q=80',
@@ -91,7 +88,7 @@ const fullMenu: MenuItemData[] = [
     tag: 'Heritage Masterpiece',
     ingredients: ['Slow-smoked Pork Belly', 'Artisanal Fermented Axone', 'Steamed Mountain Yam', 'Local Herbs'],
     tastingNotes: ['Pungent Umami', 'Robust', 'Deep Savory Complexity'],
-    pairing: 'Naga Spiced Red Wine Reduction or Single Origin Assam Red',
+    pairing: 'Single Origin Assam Red or Spiced Red Wine Reduction',
     prepTime: '20 mins',
     heatLevel: 2,
     img: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=700&q=80',
@@ -120,7 +117,7 @@ const fullMenu: MenuItemData[] = [
     cat: 'Northeastern Specialities',
     ingredients: ['Smoked River Fish', 'Fermented Fish', 'Mashed Colocasia', 'Maroi Nakupi Herbs'],
     tastingNotes: ['Intense', 'Earthy', 'Lingering Heat'],
-    pairing: 'Steamed Joha Sticky Rice & Forest Berry Spritz',
+    pairing: 'Steamed Joha Sticky Rice & Forest Berry Elixir',
     prepTime: '15 mins',
     heatLevel: 3,
     img: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=700&q=80',
@@ -135,51 +132,80 @@ const fullMenu: MenuItemData[] = [
     tag: 'Khasi Heritage',
     ingredients: ['Khasi Red Rice', 'Smoked Chicken', 'Toasted Black Sesame', 'Mikir Hills Ginger'],
     tastingNotes: ['Nutty', 'Warm', 'Comforting Grain Notes'],
-    pairing: 'Darjeeling Autumnal Flush',
+    pairing: 'Darjeeling Autumnal Flush Tea',
     prepTime: '18 mins',
     heatLevel: 1,
     img: 'https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=700&q=80',
   },
+  {
+    name: 'Arunachal Pika Pila with Mountain Greens',
+    region: 'Arunachal Pradesh',
+    desc: 'A traditional pickle-based preparation using cured fat, dried king chilli, and young bamboo shoots with braised wild mustard greens.',
+    price: '₹490',
+    veg: false,
+    cat: 'Northeastern Specialities',
+    ingredients: ['Cured Pork', 'Bhut Jolokia', 'Tender Bamboo', 'Mustard Shoots'],
+    tastingNotes: ['Tangy Heat', 'Smoky Herbaceous', 'Bold'],
+    pairing: 'Steamed Fragrant Rice',
+    prepTime: '16 mins',
+    heatLevel: 3,
+    img: 'https://images.unsplash.com/photo-1547592180-85f173990554?w=700&q=80',
+  },
 
-  // Main Course
+  // Main Courses
   {
     name: 'Kashmiri & Naga Spiced Duck Breast',
     region: 'Cross-Regional',
     desc: 'Pan-seared duck breast with crispy skin, glazed in fermented plum jus and served over roasted bamboo shoots.',
     price: '₹760',
     veg: false,
-    cat: 'Main Course',
+    cat: 'Main Courses',
     tag: 'Chef Signature',
     ingredients: ['Free-range Duck', 'Mountain Plum Glaze', 'Charred Bamboo Shoots', 'Black Cardamom'],
     tastingNotes: ['Rich', 'Savoury Sweetness', 'Warm Wood'],
-    pairing: 'Curated Pinot Noir or Spiced Mocktail',
+    pairing: 'Curated Pinot Noir or Spiced Botanical Elixir',
     prepTime: '22 mins',
     heatLevel: 1,
     img: 'https://images.unsplash.com/photo-1544025162-d76694265947?w=700&q=80',
   },
   {
-    name: 'Organic Black Lentil Dal with Mustard Caviar',
-    region: 'Assam',
-    desc: 'Slow-simmered whole black urad lentils infused with smoked garlic and finished with cold-pressed virgin mustard oil.',
-    price: '₹380',
-    veg: true,
-    cat: 'Main Course',
-    ingredients: ['Organic Black Dal', 'Smoked Hill Garlic', 'Raw Mustard Oil', 'Fermented Tomato'],
-    tastingNotes: ['Velvety Creaminess', 'Pungent Mustard Kick', 'Comforting'],
-    pairing: 'Aged Joha Steamed Rice',
-    prepTime: '10 mins',
-    heatLevel: 0,
-    img: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=700&q=80',
+    name: 'Slow-Braised Pork Belly with Spring Alliums',
+    region: 'Nagaland',
+    desc: 'Melt-in-your-mouth pork belly braised with ginger liquor, black cardamom, and young scallions, rested over charred banana leaf.',
+    price: '₹690',
+    veg: false,
+    cat: 'Main Courses',
+    tag: 'Signature',
+    ingredients: ['Heritage Pork Belly', 'Wild Spring Alliums', 'Black Cardamom', 'Ginger Infusion'],
+    tastingNotes: ['Silky Texture', 'Subtle Spice Warmth', 'Umami'],
+    pairing: 'Smoked Oakwood Negroni or Assamica Red Tea',
+    prepTime: '20 mins',
+    heatLevel: 1,
+    img: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=700&q=80',
+  },
+  {
+    name: 'Free-Range Chicken in Fragrant Mountain Broth',
+    region: 'Sikkim',
+    desc: 'Farm chicken simmered gently with mountain shallots, local coriander seeds, and dry ginger in an unhurried court bouillon.',
+    price: '₹510',
+    veg: false,
+    cat: 'Main Courses',
+    ingredients: ['Free-range Chicken', 'Mountain Shallots', 'Coriander Seeds', 'Highland Ginger'],
+    tastingNotes: ['Clean Savoury Broth', 'Tender Meat', 'Aromatic'],
+    pairing: 'Highland Oolong Tea',
+    prepTime: '18 mins',
+    heatLevel: 1,
+    img: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=700&q=80',
   },
 
-  // Rice & Noodles
+  // Rice, Grains & Noodles
   {
     name: 'Sikkimese Mountain Thukpa Bowl',
     region: 'Sikkim',
     desc: 'Steaming broth simmered with roasted bone marrow and highland aromatics, hand-cut noodles, bok choy, and shredded smoked meat.',
     price: '₹440',
     veg: false,
-    cat: 'Rice & Noodles',
+    cat: 'Rice, Grains & Noodles',
     tag: 'Soul Food',
     ingredients: ['Handmade Noodles', 'Highland Broth', 'Tender Meat', 'Bok Choy', 'Chilli Oil'],
     tastingNotes: ['Warming Broth', 'Silky Noodles', 'Herbaceous'],
@@ -194,16 +220,45 @@ const fullMenu: MenuItemData[] = [
     desc: 'Indigenous short-grain fragrant rice from the Brahmaputra valley, steamed in banana leaves with clarified village ghee.',
     price: '₹220',
     veg: true,
-    cat: 'Rice & Noodles',
+    cat: 'Rice, Grains & Noodles',
     ingredients: ['Aged Joha Rice', 'Banana Leaf Wrap', 'Pure Village Ghee'],
     tastingNotes: ['Floral Aroma', 'Naturally Sweet', 'Tender Texture'],
-    pairing: 'Pairs with any Curry or Dal',
+    pairing: 'Pairs with any Curry, Stew or Dal',
     prepTime: '8 mins',
     heatLevel: 0,
     img: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?w=700&q=80',
   },
+  {
+    name: 'Wok-Tossed Smoked Pork & Garlic Rice',
+    region: 'Nagaland',
+    desc: 'Aged mountain rice tossed over high flame with diced smoked pork, scallions, dry red chilli flakes, and roasted hill garlic.',
+    price: '₹410',
+    veg: false,
+    cat: 'Rice, Grains & Noodles',
+    tag: 'Popular',
+    ingredients: ['Aged Rice', 'Smoked Pork Bits', 'Toasted Garlic', 'Chilli Flakes'],
+    tastingNotes: ['Wok Hei Smoke', 'Savory Pork Richness', 'Garlicky'],
+    pairing: 'Forest Berry Elixir',
+    prepTime: '12 mins',
+    heatLevel: 2,
+    img: 'https://images.unsplash.com/photo-1602253057119-44d745d9b860?w=700&q=80',
+  },
 
   // Vegetarian Selection
+  {
+    name: 'Organic Black Lentil Dal with Mustard Caviar',
+    region: 'Assam',
+    desc: 'Slow-simmered whole black urad lentils infused with smoked garlic and finished with cold-pressed virgin mustard oil.',
+    price: '₹380',
+    veg: true,
+    cat: 'Vegetarian Selection',
+    ingredients: ['Organic Black Dal', 'Smoked Hill Garlic', 'Raw Mustard Oil', 'Fermented Tomato'],
+    tastingNotes: ['Velvety Creaminess', 'Pungent Mustard Kick', 'Comforting'],
+    pairing: 'Aged Joha Steamed Rice',
+    prepTime: '10 mins',
+    heatLevel: 0,
+    img: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=700&q=80',
+  },
   {
     name: 'Wild Forest Mushroom & Bamboo Stew',
     region: 'Arunachal Pradesh',
@@ -214,7 +269,7 @@ const fullMenu: MenuItemData[] = [
     tag: 'Foraged',
     ingredients: ['Wild Foraged Mushrooms', 'Young Bamboo Shoot', 'River Mint', 'Garlic Leaf'],
     tastingNotes: ['Clean Broth', 'Woodsy Fragrance', 'Deep Forest Flavours'],
-    pairing: 'Darjeeling First Flush Green Tea',
+    pairing: 'Darjeeling First Flush White Peony Tea',
     prepTime: '14 mins',
     heatLevel: 1,
     img: 'https://images.unsplash.com/photo-1547592180-85f173990554?w=700&q=80',
@@ -228,24 +283,24 @@ const fullMenu: MenuItemData[] = [
     cat: 'Vegetarian Selection',
     ingredients: ['Morning Pumpkin Blossoms', 'Artisanal Chhena', 'Wild Coriander', 'Rice Batter'],
     tastingNotes: ['Crispy Crisp', 'Delicate Blossom Floral', 'Creamy Center'],
-    pairing: 'Forest Berry Spritz',
+    pairing: 'Wild Himalayan Berry Elixir',
     prepTime: '12 mins',
     heatLevel: 0,
     img: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=700&q=80',
   },
 
-  // Desserts
+  // Handcrafted Desserts
   {
     name: 'Smoked Vanilla Panna Cotta with Wild Fig',
     region: 'Modern Craft',
     desc: 'Silken buffalo cream infused with oak smoke, topped with wild fig compote and candied ginger crisps.',
     price: '₹360',
     veg: true,
-    cat: 'Desserts',
+    cat: 'Handcrafted Desserts',
     tag: 'Pastry Craft',
     ingredients: ['Rich Buffalo Cream', 'Tahitian Vanilla', 'Smoked Oak', 'Wild Fig Glaze'],
     tastingNotes: ['Creamy', 'Gentle Wood Smoke', 'Fruit Tartness'],
-    pairing: 'Assam Gold Tip Espresso',
+    pairing: 'Assam Gold Tip Single Origin',
     prepTime: '5 mins',
     heatLevel: 0,
     img: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=700&q=80',
@@ -256,102 +311,29 @@ const fullMenu: MenuItemData[] = [
     desc: 'Steamed rice flour cake layered with fresh grated coconut, cardamom, and liquid date-palm liquid jaggery.',
     price: '₹290',
     veg: true,
-    cat: 'Desserts',
+    cat: 'Handcrafted Desserts',
     ingredients: ['Ground Joha Rice', 'Grated Coastal Coconut', 'Organic Date-Palm Nolen Gur'],
     tastingNotes: ['Pillowy Soft', 'Molasses Richness', 'Coconut Sweetness'],
-    pairing: 'Artisan Pour-Over Coffee',
+    pairing: 'Araku Pour-Over Artisan Coffee',
     prepTime: '8 mins',
     heatLevel: 0,
     img: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=700&q=80',
-  },
-
-  // Coffee & Tea
-  {
-    name: 'Assam Heritage Single Origin (First Flush)',
-    region: 'Upper Assam',
-    desc: 'Hand-plucked golden tip tea from a century-old single estate in Dibrugarh. Golden copper liquor with malt and honey notes.',
-    price: '₹240',
-    veg: true,
-    cat: 'Coffee & Tea',
-    tag: 'Estate Select',
-    ingredients: ['100% Golden Tip Assamica', 'Spring Water'],
-    tastingNotes: ['Rich Malt', 'Clover Honey', 'Velvety Finish'],
-    prepTime: '6 mins',
-    heatLevel: 0,
-    img: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=700&q=80',
-  },
-  {
-    name: 'Pour-Over Artisan Coffee (Araku & NE Blend)',
-    region: 'Highland Farms',
-    desc: 'Speciality Grade Arabica roasted in-house. Notes of dark chocolate, wild berries, and toasted hazelnut.',
-    price: '₹260',
-    veg: true,
-    cat: 'Coffee & Tea',
-    ingredients: ['Speciality Arabica', 'Filtered Mineral Water'],
-    tastingNotes: ['Dark Chocolate', 'Black Currant', 'Silky Body'],
-    prepTime: '5 mins',
-    heatLevel: 0,
-    img: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=700&q=80',
-  },
-
-  // Mocktails
-  {
-    name: 'Signature Bamboo & Mint Cooler',
-    region: 'House Creation',
-    desc: 'Freshly extracted sweet bamboo shoot juice, muddled hill mint, kaffir lime, and sparkling mountain spring water.',
-    price: '₹280',
-    veg: true,
-    cat: 'Signature Mocktails',
-    tag: 'Signature Drink',
-    ingredients: ['Fresh Bamboo Extract', 'Highland Mint', 'Kaffir Lime', 'Sparkling Water'],
-    tastingNotes: ['Botanical', 'Crisp Effervescence', 'Ultra Refreshing'],
-    prepTime: '5 mins',
-    heatLevel: 0,
-    img: 'https://images.unsplash.com/photo-1544145945-f90425340c7e?w=700&q=80',
-  },
-  {
-    name: 'Highland Wild Berry & Ginger Elixir',
-    region: 'House Creation',
-    desc: 'Crushed wild Himalayan blackberries, raw ginger syrup, wild flower honey, and chilled artisanal tonic.',
-    price: '₹310',
-    veg: true,
-    cat: 'Signature Mocktails',
-    ingredients: ['Wild Blackberries', 'Mikir Hills Ginger', 'Raw Forest Honey', 'Artisan Tonic'],
-    tastingNotes: ['Tart Berry', 'Warm Ginger Zing', 'Complex Sweetness'],
-    prepTime: '5 mins',
-    heatLevel: 0,
-    img: 'https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=700&q=80',
-  },
-
-  // Fresh Beverages
-  {
-    name: 'Cold-Pressed Sugarcane & Lime Blossom',
-    region: 'Fresh Daily',
-    desc: 'Raw local sugarcane juice cold-pressed with ginger, black salt, and squeezed Meyer lemons.',
-    price: '₹180',
-    veg: true,
-    cat: 'Fresh Beverages',
-    ingredients: ['Raw Cane Juice', 'Fresh Ginger', 'Meyer Lemon', 'Black Himalayan Salt'],
-    tastingNotes: ['Naturally Sweet', 'Zesty Citrus', 'Revitalizing'],
-    prepTime: '3 mins',
-    heatLevel: 0,
-    img: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=700&q=80',
   },
 ]
 
 export default function MenuSection() {
   const ref = useRef(null)
   const inView = useInView(ref, { once: true, margin: '-10%' })
-  const [activeCat, setActiveCat] = useState('All')
+  const [activeCat, setActiveCat] = useState('All Food')
   const [searchQuery, setSearchQuery] = useState('')
   const [vegOnly, setVegOnly] = useState(false)
   const [signaturesOnly, setSignaturesOnly] = useState(false)
   const [selectedDish, setSelectedDish] = useState<MenuItemData | null>(null)
 
   const filteredItems = useMemo(() => {
-    return fullMenu.filter((item) => {
+    return foodMenu.filter((item) => {
       // Category filter
-      if (activeCat !== 'All' && item.cat !== activeCat) return false
+      if (activeCat !== 'All Food' && item.cat !== activeCat) return false
       // Veg filter
       if (vegOnly && !item.veg) return false
       // Signatures filter
@@ -373,7 +355,10 @@ export default function MenuSection() {
     <>
       <DishModal dish={selectedDish} onClose={() => setSelectedDish(null)} />
 
-      <section id="menu" className="py-28 lg:py-40 bg-ivory scroll-mt-10" ref={ref}>
+      <section id="food-menu" className="py-28 lg:py-40 bg-ivory scroll-mt-10" ref={ref}>
+        {/* Supporting alias anchor for #menu */}
+        <div id="menu" className="scroll-mt-10" />
+
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           {/* Section Header */}
           <motion.div
@@ -382,18 +367,23 @@ export default function MenuSection() {
             transition={{ duration: 0.9 }}
             className="text-center mb-16"
           >
-            <span className="section-label block mb-6">Interactive Gastronomy</span>
+            <div className="inline-flex items-center gap-2 glass-ivory border border-gold/40 px-4 py-1 mb-6">
+              <Utensils size={13} className="text-gold" />
+              <span className="font-dmsans text-[11px] tracking-[0.25em] uppercase text-gold font-semibold">
+                Culinary Creations
+              </span>
+            </div>
             <h2 className="font-cormorant text-5xl lg:text-7xl text-espresso font-light">
-              Explore Our <span className="italic text-gold">Offerings</span>
+              The Food <span className="italic text-gold">Menu</span>
             </h2>
             <div className="divider-gold w-24 mx-auto mt-6 mb-4" />
-            <p className="font-inter text-taupe text-sm max-w-lg mx-auto leading-relaxed">
-              Click any culinary creation to reveal its cultural provenance, indigenous ingredients, and sommelier pairing notes.
+            <p className="font-inter text-taupe text-sm max-w-xl mx-auto leading-relaxed">
+              Exclusively curated dishes celebrating the culinary heritage of Northeast India. Click any dish to discover its heritage story, ingredients, and sommelier pairing notes.
             </p>
           </motion.div>
 
           {/* Search & Dietary Filters Bar */}
-          <div className="glass-ivory border border-champagne/40 p-4 sm:p-6 mb-10 max-w-4xl mx-auto space-y-4">
+          <div className="glass-ivory border border-champagne/40 p-4 sm:p-6 mb-10 max-w-4xl mx-auto space-y-4 shadow-sm">
             <div className="flex flex-col sm:flex-row items-center gap-4">
               {/* Search Bar */}
               <div className="relative flex-1 w-full">
@@ -402,7 +392,7 @@ export default function MenuSection() {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search by ingredient, dish, or region (e.g. bamboo, pork, momo)..."
+                  placeholder="Search food by ingredient, dish name, or region (e.g. pork, bamboo, morel, momo)..."
                   className="w-full bg-white/70 border border-champagne/40 pl-11 pr-4 py-3 text-xs sm:text-sm font-inter text-espresso placeholder-stone/60 outline-none focus:border-gold transition-colors"
                 />
                 {searchQuery && (
@@ -437,15 +427,15 @@ export default function MenuSection() {
                   }`}
                 >
                   <Sparkles size={12} />
-                  <span>Signatures</span>
+                  <span>Chef Signatures</span>
                 </button>
               </div>
             </div>
 
-            {/* Category Filter Pills (Horizontally Scrollable) */}
+            {/* Food Category Filter Pills */}
             <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none pt-2 border-t border-champagne/20">
               <span className="font-dmsans text-[10px] tracking-widest uppercase text-stone/70 mr-1 shrink-0">
-                Category:
+                Course:
               </span>
               {categories.map((cat) => (
                 <button
@@ -463,22 +453,22 @@ export default function MenuSection() {
             </div>
           </div>
 
-          {/* Results Summary count */}
+          {/* Results Count & Reset */}
           <div className="flex justify-between items-center text-xs font-dmsans text-stone mb-6 max-w-4xl mx-auto px-2">
             <span>
-              Showing {filteredItems.length} {filteredItems.length === 1 ? 'creation' : 'creations'}
+              Showing {filteredItems.length} {filteredItems.length === 1 ? 'culinary creation' : 'culinary creations'}
             </span>
-            {(activeCat !== 'All' || vegOnly || signaturesOnly || searchQuery) && (
+            {(activeCat !== 'All Food' || vegOnly || signaturesOnly || searchQuery) && (
               <button
                 onClick={() => {
-                  setActiveCat('All')
+                  setActiveCat('All Food')
                   setVegOnly(false)
                   setSignaturesOnly(false)
                   setSearchQuery('')
                 }}
                 className="text-gold hover:underline uppercase tracking-wider text-[11px]"
               >
-                Reset all filters
+                Reset food filters
               </button>
             )}
           </div>
@@ -515,7 +505,7 @@ export default function MenuSection() {
                     onClick={() => setSelectedDish(item)}
                     className="bg-white border border-champagne/30 p-6 hover:border-gold hover:shadow-xl transition-all duration-300 group cursor-pointer flex flex-col justify-between relative overflow-hidden"
                   >
-                    {/* Top hover indicator */}
+                    {/* Top gold accent line */}
                     <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-gold to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
 
                     <div>
@@ -556,7 +546,7 @@ export default function MenuSection() {
                         {item.cat}
                       </span>
                       <span className="inline-flex items-center gap-1 text-gold text-[11px] font-medium uppercase tracking-wider group-hover:translate-x-1 transition-transform">
-                        <span>Details</span>
+                        <span>Heritage Story</span>
                         <Eye size={12} />
                       </span>
                     </div>
@@ -572,7 +562,11 @@ export default function MenuSection() {
               Prices in INR, inclusive of applicable goods & services taxes. Seasonal ingredients sourced fresh from our indigenous partners.
             </p>
             <p className="text-[11px]">
-              Please inform your server of any dietary intolerances or severe allergies prior to dining.
+              Looking for our beverage and wine cellar offerings? Explore our dedicated multi-column{' '}
+              <a href="#beverages" className="text-gold underline hover:text-espresso">
+                Beverages & Bar section
+              </a>{' '}
+              below.
             </p>
           </div>
         </div>
